@@ -18,6 +18,10 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		filter: pb.filter('invoice = {:id}', { id: params.id }),
 		sort: '-seq',
 	})
+	const accounts = await pb.collection('gl_accounts').getFullList({
+		filter: 'is_active = true',
+		sort: 'code',
+	})
 
 	let po: any = null
 	if (invoice.po_number) {
@@ -30,7 +34,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		}
 	}
 
-	return { invoice, lines, audit, po }
+	return { invoice, lines, audit, po, accounts }
 }
 
 export const actions: Actions = {
@@ -134,6 +138,13 @@ export const actions: Actions = {
 		const line = await pb.collection('invoice_lines').getOne(lineId)
 		if (line.invoice !== params.id) {
 			return fail(400, { error: 'Line does not belong to this invoice' })
+		}
+		if (accountCode) {
+			const account = await pb
+				.collection('gl_accounts')
+				.getFirstListItem(pb.filter('code = {:code}', { code: accountCode }))
+				.catch(() => null)
+			if (!account) return fail(400, { error: `Unknown GL account code: ${accountCode}` })
 		}
 
 		await pb.collection('invoice_lines').update(lineId, {

@@ -400,15 +400,23 @@
 									<div class="flex items-center gap-2">
 										<select
 											class="text-label-md font-label-md text-on-surface bg-surface-container-lowest px-2.5 py-1.5 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
-											onchange={(e) => updateLine(line.id, (e.target as HTMLSelectElement).value, line.confirmed, line.needs_review)}
+											value={line.final_account_code ?? line.suggested_account_code ?? ''}
+											onchange={(e) =>
+												updateLine(line.id, (e.target as HTMLSelectElement).value || null, true, false)}
 										>
-											<option selected value={line.final_account_code ?? line.suggested_account_code ?? ''}>
-												{line.final_account_code ?? line.suggested_account_code ?? '—'} {line.confidence ? `(${Math.round(line.confidence * 100)}% match)` : ''}
-											</option>
-											<option value="6100-20">6100-20 - Payment Processing Fees</option>
-											<option value="6300-15">6300-15 - Software Licenses & Subscriptions</option>
-											<option value="6050-10">6050-10 - IT Consulting Services</option>
+											<option value="">Unassigned</option>
+											{#each data?.accounts ?? [] as account}
+												<option value={account.code}>{account.code} - {account.name}</option>
+											{/each}
+											{#if line.final_account_code && !(data?.accounts ?? []).some((a: any) => a.code === line.final_account_code)}
+												<option value={line.final_account_code}>{line.final_account_code} — unknown account</option>
+											{/if}
 										</select>
+										{#if line.confidence}
+											<span class="text-label-sm font-label-sm text-secondary">
+												{Math.round(line.confidence * 100)}% match
+											</span>
+										{/if}
 									</div>
 									{#if line.needs_review}
 										<span class="text-error font-label-sm text-label-sm font-semibold flex items-center gap-1">
