@@ -148,19 +148,19 @@
                 <tbody class="divide-y divide-[#E3E6EB]">
                   <tr class="hover:bg-[#FAFBFC]">
                     <td class="py-2.5 px-3 font-medium text-[#0F172A]">Platform Fee</td>
-                    <td class="py-2.5 px-3 font-mono text-[#5B6577]">6100-20</td>
+                    <td class="py-2.5 px-3 font-mono text-[#5B6577]">6000-10</td>
                     <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold tabular-nums">98%</td>
                     <td class="py-2.5 px-3 text-right text-[#0F172A] tabular-nums font-medium">$2,100.00</td>
                   </tr>
                   <tr class="hover:bg-[#FAFBFC]">
                     <td class="py-2.5 px-3 font-medium text-[#0F172A]">Dispute Radar</td>
-                    <td class="py-2.5 px-3 font-mono text-[#5B6577]">6100-25</td>
+                    <td class="py-2.5 px-3 font-mono text-[#5B6577]">6100-20</td>
                     <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold tabular-nums">94%</td>
                     <td class="py-2.5 px-3 text-right text-[#0F172A] tabular-nums font-medium">$890.00</td>
                   </tr>
                   <tr class="bg-[#FFFDF5] hover:bg-[#FFFBEB]">
                     <td class="py-2.5 px-3 font-medium text-[#B45309]">Custom Surcharge</td>
-                    <td class="py-2.5 px-3 font-mono text-[#B45309]">6050-10</td>
+                    <td class="py-2.5 px-3 font-mono text-[#B45309]">6200-30</td>
                     <td class="py-2.5 px-3 text-right text-[#B91C1C] font-semibold tabular-nums">64% ⚠</td>
                     <td class="py-2.5 px-3 text-right text-[#0F172A] tabular-nums font-medium">$500.00</td>
                   </tr>

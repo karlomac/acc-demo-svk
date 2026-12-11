@@ -21,6 +21,16 @@
 </svelte:head>
 
 <div class="min-h-screen flex flex-col items-center justify-center bg-surface p-margin gap-space-lg">
+	<a
+		href="/"
+		class="flex items-center gap-2 text-on-surface font-semibold text-lg tracking-tight hover:opacity-80 transition-opacity"
+		aria-label="LedgerLens home"
+	>
+		<span class="w-8 h-8 rounded-lg bg-primary-container/10 border border-primary-fixed-dim text-primary-container flex items-center justify-center">
+			<span class="material-symbols-outlined text-[20px]">menu_book</span>
+		</span>
+		<span>LedgerLens</span>
+	</a>
 	<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-sm p-6 sm:p-8 flex flex-col gap-space-xl">
 		<div class="flex flex-col gap-space-sm">
 			<div class="flex items-center justify-between">

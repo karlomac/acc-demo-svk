@@ -35,6 +35,6 @@ export const actions: Actions = {
 	},
 	logout: async ({ locals }) => {
 		locals.pb.authStore.clear()
-		throw redirect(303, '/login')
+		throw redirect(303, '/')
 	},
 }
